@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vokabeltrainer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Unité 3 · Vocabulaire</p>
+        <h1>Vokabeltrainer</h1>
+      </div>
+      <div class="stats" aria-label="Lernstand">
+        <span><strong id="wordCount">0</strong> Wörter</span>
+        <span><strong id="sentenceCount">0</strong> Sätze</span>
+      </div>
+    </header>
+
+    <main>
+      <nav class="tabs" aria-label="Lernmodus">
+        <button class="tab active" data-view="cards">Karteikarten</button>
+        <button class="tab" data-view="words">Schreibaufgaben Wörter</button>
+        <button class="tab" data-view="sentences">Schreibaufgaben Sätze</button>
+        <button class="tab" data-view="list">Liste</button>
+      </nav>
+
+      <section id="cardsView" class="view active" aria-labelledby="cardsTitle">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 id="cardsTitle">Karteikarten</h2>
+              <p>Klicke auf die Karte, um sie zu drehen.</p>
+            </div>
+            <label class="switch">
+              <span>Deutsch zuerst</span>
+              <input id="cardDirection" type="checkbox">
+            </label>
+          </div>
+
+          <button id="flashcard" class="flashcard" type="button" aria-label="Karte drehen">
+            <span class="card-face card-front">
+              <small id="frontLabel">Französisch</small>
+              <strong id="frontText"></strong>
+            </span>
+            <span class="card-face card-back">
+              <small id="backLabel">Deutsch</small>
+              <strong id="backText"></strong>
+            </span>
+          </button>
+
+          <div class="controls">
+            <button id="prevCard" type="button">Zurück</button>
+            <span id="cardProgress"></span>
+            <button id="nextCard" type="button">Weiter</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="wordsView" class="view" aria-labelledby="wordsTitle">
+        <div class="panel exercise">
+          <div class="panel-head">
+            <div>
+              <h2 id="wordsTitle">Wörter schreiben</h2>
+              <p>Deutsch ansehen, Französisch eintippen, korrigieren lassen.</p>
+            </div>
+            <button id="shuffleWords" type="button">Mischen</button>
+          </div>
+          <div class="prompt-card">
+            <span class="tag">Deutsch</span>
+            <h3 id="wordPrompt"></h3>
+          </div>
+          <form id="wordForm" class="answer-form">
+            <input id="wordAnswer" autocomplete="off" placeholder="Französisch schreiben">
+            <button type="submit">Prüfen</button>
+          </form>
+          <div id="wordFeedback" class="feedback" aria-live="polite"></div>
+          <div class="controls">
+            <button id="prevWord" type="button">Zurück</button>
+            <span id="wordProgress"></span>
+            <button id="nextWord" type="button">Weiter</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sentencesView" class="view" aria-labelledby="sentencesTitle">
+        <div class="panel exercise">
+          <div class="panel-head">
+            <div>
+              <h2 id="sentencesTitle">Sätze schreiben</h2>
+              <p>Übersetze die deutschen Sätze genauso ins Französische.</p>
+            </div>
+            <button id="shuffleSentences" type="button">Mischen</button>
+          </div>
+          <div class="prompt-card blue">
+            <span class="tag">Deutsch</span>
+            <h3 id="sentencePrompt"></h3>
+          </div>
+          <form id="sentenceForm" class="answer-form">
+            <textarea id="sentenceAnswer" rows="3" placeholder="Französischen Satz schreiben"></textarea>
+            <button type="submit">Prüfen</button>
+          </form>
+          <div id="sentenceFeedback" class="feedback" aria-live="polite"></div>
+          <div class="controls">
+            <button id="prevSentence" type="button">Zurück</button>
+            <span id="sentenceProgress"></span>
+            <button id="nextSentence" type="button">Weiter</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="listView" class="view" aria-labelledby="listTitle">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 id="listTitle">Alle Vokabeln</h2>
+              <p>Zum schnellen Nachschauen vor dem Üben.</p>
+            </div>
+            <input id="search" class="search" placeholder="Suchen">
+          </div>
+          <div id="vocabList" class="vocab-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
